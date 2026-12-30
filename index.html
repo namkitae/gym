@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="ko" data-embed>
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주 3회 운동 루틴 영상 가이드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 설계: 흰 바탕에 검정 글자와 라임 강조. 어두운 머리 패널, 얇은 테두리 카드, 검정 사각 버튼, 휴대폰에서는 아래 고정 메뉴. 밝은 화면 하나로만 구성. */
+:root{color-scheme:light;--bg:#fff;--surface:#fff;--ink:#111;--muted:#777;--line:#e2e2e2;--soft:#f5f5f5;--tint:#f8fae6;--lime:#c5d62a;--lime-d:#7f9a00;--accent:#111;--accent-ink:#fff;--warn:#8a5200;--warn-bg:#fff6df;--ok:#7f9a00;--ok-bg:#eef4c4;--eq:#c2c2c2;--far:#9a9a9a;
+--display:"Pretendard Variable",Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--body:"Pretendard Variable",Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+.screen{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scroll-behavior:smooth;scroll-padding-top:64px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;word-break:keep-all}
+main{max-width:760px;margin:0 auto;padding:0 16px 64px;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.25}
+h2{font-family:var(--display);font-weight:400;font-size:1.6rem;letter-spacing:.01em}
+p{margin:0}
+a{color:var(--accent)}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+section{display:flex;flex-direction:column;gap:14px}
+.lead{color:var(--muted);max-width:65ch}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.screen{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="screen" id="screen">
+
+<style>
+.top{max-width:760px;margin:0 auto;padding:32px 16px 20px;display:flex;flex-direction:column;gap:12px}
+.top h1{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,6vw,2.6rem)}
+.top h1 span{color:var(--accent)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:4px 0 0;padding:0}
+.facts li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.875rem;font-weight:500}
+</style>
+<header class="top">
+  <h1>주 3회 운동 루틴 <span>영상 가이드</span></h1>
+  <p class="lead">하루 걸러 세 번, 근력운동을 먼저 하고 유산소로 마무리합니다. 오늘 할 운동은 아래 일정에서 확인하고, 운동마다 붙은 동작 그림과 쇼츠 영상으로 자세를 먼저 익히세요.</p>
+  <ul class="facts">
+    <li>월·수·금 예시</li><li class="num">회당 60~70분</li><li class="num">12주 단계별 진행</li>
+  </ul>
+  <a class="cta" href="#schedule">오늘 운동 보기</a>
+</header>
+
+<style>
+.jump{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.jump div{max-width:760px;margin:0 auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto}
+.jump a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:.9rem;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface)}
+.jump a:hover{border-color:var(--accent);color:var(--accent)}
+</style>
+<nav class="jump" aria-label="페이지 안 이동">
+  <div>
+    <a href="#schedule">일정</a><a href="#safety">안전</a><a href="#warmup">준비</a><a href="#day1">하체</a><a href="#day2">상체</a><a href="#day3">전신</a><a href="#plan">계획</a>
+  </div>
+</nav>
+
+<main>
+
+<style>
+#schedule{margin-top:28px}
+.today{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px;min-height:96px}
+.today h3{font-size:1.3rem}
+.today-k{font-size:.85rem;font-weight:600;color:var(--muted)}
+.today-go{align-self:flex-start;margin-top:4px;text-decoration:none;background:var(--accent);color:var(--accent-ink);font-weight:600;border-radius:8px;padding:8px 14px}
+.sched-ctl{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 20px}
+.sched-ctl label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:600;color:var(--muted)}
+.sched-ctl input,.sched-ctl select{font:inherit;font-size:1rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+.sched-ctl input:focus-visible,.sched-ctl select:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.prog{flex:1 1 180px;display:flex;flex-direction:column;gap:6px;font-size:.9rem;font-weight:600;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);border-radius:99px}
+.sched-note{font-size:.85rem;color:var(--muted)}
+#sched-grid{display:flex;flex-direction:column;gap:20px}
+.phase{display:flex;flex-direction:column;gap:8px}
+.phase-h{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:4px}
+.phase-h span{font-size:.85rem;color:var(--muted)}
+.week{display:grid;grid-template-columns:3.2ch repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+.week-n{align-self:center;font-size:.85rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.cell{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-width:0}
+.cell:hover{border-color:var(--ink)}
+.cell:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.cell-d{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.cell-r{font-weight:600}
+.cell-s{font-size:.75rem;color:var(--muted)}
+.cell.is-today{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.cell.is-today .cell-s{color:var(--accent);font-weight:600}
+.cell.is-missed .cell-s{color:var(--warn)}
+.cell.is-done{background:var(--ok-bg);border-color:var(--ok)}
+.cell.is-done .cell-s{color:var(--ok);font-weight:600}
+</style>
+<section id="schedule">
+  <h2>운동 일정</h2>
+  <div class="today" id="today-card"></div>
+  <div class="sched-ctl">
+    <label for="start-date">시작일<input type="date" id="start-date" value="2027-01-04"></label>
+    <label for="day-pattern">운동 요일<select id="day-pattern"><option value="135">월·수·금</option><option value="246">화·목·토</option><option value="350">수·금·일</option></select></label>
+    <div class="prog"><span id="sched-count">36회 중 0회 완료</span><div class="bar"><i id="sched-bar"></i></div></div>
+  </div>
+  <p class="sched-note">12주 동안 주 3회, 모두 36회입니다. 운동을 마친 날짜 칸을 누르면 완료로 표시됩니다. <span id="sched-sync"></span></p>
+  <div id="sched-grid"></div>
+</section>
+
+<style>
+.alert{background:var(--warn-bg);color:var(--ink);border-left:5px solid var(--warn);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.alert b{color:var(--warn)}
+.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:.8rem;color:var(--muted);font-weight:600;white-space:nowrap}
+.rules{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px;max-width:65ch}
+</style>
+<section id="safety">
+  <h2>안전 수칙</h2>
+  <ul class="rules">
+    <li>숨을 참지 않습니다. 힘줄 때 내쉬고, 내릴 때 들이마십니다.</li>
+    <li>관절이 찌르듯 아프면 그 동작은 중단합니다. 근육이 뻐근한 느낌은 정상입니다.</li>
+    <li>가슴 통증이나 압박감, 평소와 다른 숨참, 어지러움이 오면 즉시 멈춥니다. 쉬어도 가라앉지 않으면 119에 연락합니다.</li>
+    <li>운동 전후와 중간에 물을 충분히 마십니다.</li>
+    <li>지병이 있거나 약을 복용 중이면 시작 전에 주치의와 상의합니다.</li>
+  </ul>
+</section>
+
+<style>
+.steps{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px;max-width:65ch}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.box h3{font-size:1.05rem}
+</style>
+<section id="warmup">
+  <h2>준비운동과 공통 규칙</h2>
+  <div class="two">
+    <div class="box">
+      <h3>준비운동 8분</h3>
+      <ol class="steps">
+        <li>트레드밀 걷기 5분. 속도 5.0~5.5km/h, 경사 0~2%.</li>
+        <li>팔 돌리기 앞뒤 각 10회.</li>
+        <li>고양이-소 자세 10회.</li>
+        <li>맨몸 스쿼트 10회.</li>
+        <li>그날 첫 운동을 아주 가볍게 10~12회 1세트.</li>
+      </ol>
+      <a href="https://www.youtube.com/results?search_query=운동+전+준비운동+동적+스트레칭" target="_blank" rel="noopener">준비운동 영상 찾기</a>
+    </div>
+    <div class="box">
+      <h3>모든 근력운동 공통</h3>
+      <ul class="steps">
+        <li>올릴 때 2초, 내릴 때 3초. 반동 없이.</li>
+        <li>세트 사이 휴식 60~90초.</li>
+        <li>2~3회 더 할 수 있을 때 세트를 끝냅니다.</li>
+        <li>관절이 찌르듯 아프면 그 동작은 중단합니다.</li>
+        <li>마무리는 천천히 걷기 2분과 스트레칭 3분.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.day-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--ink);padding-bottom:8px}
+.day-h .d{font-family:var(--display);font-size:2.4rem;line-height:1;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:12px}
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;grid-template-columns:auto minmax(0,1fr) 190px;column-gap:14px;row-gap:10px}
+.ex .n{grid-column:1;grid-row:1/span 5;font-family:var(--display);font-size:1.5rem;line-height:1.3;color:var(--muted);min-width:1.4ch;text-align:center}
+.ex>h3,.ex>dl,.ex>p,.ex>.links{grid-column:2}
+.ex>.anim{grid-column:3;grid-row:1/span 4;align-self:start}
+.ex.cardio{grid-template-columns:auto minmax(0,1fr)}
+.ex h3{font-size:1.15rem}
+.ex h3 small{display:block;font-size:.8rem;font-weight:500;color:var(--muted);margin-top:2px}
+.spec{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.spec div{border:1px solid var(--line);border-radius:8px;padding:5px 10px;min-width:0}
+.spec dt{font-size:.72rem;color:var(--muted);font-weight:600}
+.spec dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.cue{color:var(--ink);max-width:62ch;font-size:.95rem}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.clip{display:contents}
+.clip-a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:9px 14px 9px 12px;font:inherit;font-weight:600;font-size:.92rem;cursor:pointer}
+.clip-a::before{content:"";flex:none;width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor}
+.clip-a:hover{filter:brightness(1.08)}
+.clip-btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.clip-player{flex-basis:100%;max-width:280px}
+.clip-player iframe{display:block;width:100%;aspect-ratio:9/16;border:0;border-radius:10px;background:#000}
+.vid{text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:.88rem;min-width:0}
+.vid:hover{border-color:var(--accent);color:var(--accent)}
+.vid span{overflow-wrap:anywhere}
+.more{font-size:.85rem;color:var(--muted)}
+.ex.cardio{border-left:5px solid var(--ink)}
+.anim{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden;min-height:60px}
+.anim svg{display:block;width:100%;height:auto}
+.anim-btn{position:absolute;right:6px;top:6px;font:inherit;font-size:.72rem;font-weight:600;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer}
+.anim-btn:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.mv-ground{stroke:var(--line);stroke-width:2}
+.mv-eq{stroke:var(--eq);stroke-linecap:round}
+.mv-mat{stroke:var(--ok);stroke-width:3;stroke-linecap:round;opacity:.55}
+.mv-cable{stroke:var(--eq);stroke-linecap:round}
+.mv-far{fill:none;stroke:var(--far);stroke-width:6.5;stroke-linecap:round;stroke-linejoin:round}
+.mv-near{fill:none;stroke:var(--ink);stroke-width:6.5;stroke-linecap:round;stroke-linejoin:round}
+.mv-torso{stroke:var(--ink);stroke-width:9;stroke-linecap:round}
+.mv-head{fill:var(--ink)}
+.mv-acc{stroke:var(--accent);stroke-linecap:round}
+.mv-accf{fill:var(--accent)}
+.mv-hole{fill:var(--bg)}
+@media (max-width:640px){.ex{grid-template-columns:auto minmax(0,1fr)}.ex>.anim{grid-column:2;grid-row:auto;max-width:280px}}
+@media (max-width:420px){.ex,.ex.cardio{grid-template-columns:minmax(0,1fr)}.ex>*{grid-column:1!important;grid-row:auto!important}.ex .n{text-align:left}}
+</style>
+
+<section id="day1">
+  <div class="day-h"><span class="d">1</span><h2>하체 + 코어</h2></div>
+  <p class="lead">하체는 몸에서 가장 큰 근육이라 주의 첫 운동으로 둡니다. 시작 무게는 참고값이며, 12회를 하고도 3회 이상 여유가 있으면 올리고 10회가 안 되면 내립니다.</p>
+  <div class="list">
+
+    <article class="ex"><span class="n">1</span>
+      <h3>레그프레스<small>시티드 레그프레스</small></h3>
+      <div class="anim" data-move="legpress" data-label="레그프레스"></div>
+      <dl class="spec"><div><dt>세트 × 횟수</dt><dd>3 × 12</dd></div><div><dt>시작 무게</dt><dd>40~60kg</dd></div></dl>
+      <p class="cue">시작 자세에서 무릎이 90도가 되게 등받이를 맞춥니다. 발은 어깨너비. 밀 때 무릎을 끝까지 잠그지 않고, 엉덩이가 좌석에서 뜨지 않게 합니다.</p>
+      <div class="links"><span class="clip" data-yt="EotSw18oR9w" data-label="레그프레스"><a class="clip-a" href="https://www.youtube.com/shorts/EotSw18oR9w" target="_blank" rel="noopener">쇼츠 보기</a></span></div>
+    </article>
+
+    <article class="ex"><span class="n">2</span>
+      <h3>고블릿 스쿼트<small>덤벨 1개</small></h3>
+      <div class="anim" data-move="goblet" data-label="고블릿 스쿼트"></div>
+      <dl class="spec"><div><dt>세트 × 횟수</dt><dd>3 × 10</dd></div><div><dt>시작 무게</dt><dd>맨몸 → 8~10kg</dd></div></dl>
+      <p class="cue">덤벨을 가슴 앞에 세로로 안고 앉습니다. 무릎은 발끝 방향, 발뒤꿈치는 바닥에 붙입니다. 첫 2주는 맨몸으로 자세만 익힙니다.</p>
+      <div class="links"><span class="clip" data-yt="6b3ytExP0xc" data-label="고블릿 스쿼트"><a class="clip-a" href="https://www.youtube.com/shorts/6b3ytExP0xc" target="_blank" rel="noopener">쇼츠 보기</a></span></div>
+    </article>
+
+    <article class="ex"><span class="n">3</span>
+      <h3>루마니안 데드리프트<small>덤벨 2개</small></h3>
+      <div class="anim" data-move="rdl" data-label="루마니안 데드리프트"></div>
+      <dl class="spec"><div><dt>세트 × 횟수</dt><dd>3 × 10</dd></div><div><dt>시작 무게</dt><dd>한 손 8~10kg</dd></div></dl>
+      <p class="cue">무릎을 살짝만 굽힌 채 엉덩이를 뒤로 빼며 덤벨을 정강이 중간까지 내립니다. 등은 곧게. 허리가 둥글게 말리면 무게를 줄입니다.</p>
+      <div class="links"><span class="clip" data-yt="pq83LP4JwVo" data-label="루마니안 데드리프트"><a class="clip-a" href="https://www.youtube.com/shorts/pq83LP4JwVo" target="_blank" rel="noopener">쇼츠 보기</a></span></div>
+    </article>
+
+    <article class="ex"><span class="n">4</span>
+      <h3>레그 익스텐션<small>레그 익스텐션 머신</small></h3>
+      <div class="anim" data-move="legext" data-label="레그 익스텐션"></div>
+      <dl class="spec"><div><dt>세트 × 횟수</dt><dd>2 × 12~15</dd></div><div><dt>시작 무게</dt><dd>20~30kg</dd></div></dl>
+      <p class="cue">무릎이 기구 회전축과 나란하게 앉습니다. 다 편 자세에서 1초 멈췄다가 천천히 내립니다. 무릎 앞쪽이 아프면 빼고 레그프레스를 1세트 더 합니다.</p>
+      <div class="links"><span class="clip" data-yt="Vb0Z4oWuEwM" data-label="레그 익스텐션"><a class="clip-a" href="https://www.youtube.com/shorts/Vb0Z4oWuEwM" target="_blank" rel="noopener">쇼츠 보기</a></span></div>
+    </article>
+
+    <article class="ex"><span class="n">5</span>
+      <h3>글루트 브리지<small>맨몸 · 매트</small></h3>
+      <div class="anim" data-move="bridge" data-label="글루트 브리지"></div>
+      <dl class="spec"><div><dt>세트 × 횟수</dt><dd>3 × 15</dd></div></dl>
+      <p class="cue">누워서 무릎을 세우고 엉덩이를 들어 어깨-엉덩이-무릎을 일직선으로 만듭니다. 위에서 2초 조입니다.</p>
+      <div class="links"><span class="clip" data-yt="shHGv3ZHHIQ" data-label="글루트 브리지"><a class="clip-a" href="https://www.youtube.com/shorts/shHGv3ZHHIQ" target="_blank" rel="noopener">쇼츠 보기</a></span></div>
+    </article>
+
+    <article class="ex"><span class="n">6</span>
+      <h3>플랭크<small>맨몸 · 매트</small></h3>
+      <div class="anim" data-move="plank" data-label="플랭크"></div>
+      <dl class="spec"><div><dt>세트 × 시간</dt><dd>3 × 20~40초</dd></div></dl>
+      <p class="cue">팔꿈치는 어깨 바로 아래. 엉덩이가 처지거나 솟지 않게 하고 숨은 계속 쉽니다. 20초부터 시작해 매주 5초씩 늘립니다.</p>
+      <div class="links"><span class="clip" data-yt="3WExCN0mDbY" data-label="플랭크"><a class="clip-a" href="https://www.youtube.com/shorts/3WExCN0mDbY" target="_blank" rel="noopener">쇼츠 보기</a></span></div>
+    </article>
+
+    <article class="ex"><span class="n">7</span>
+      <h3>버드독<small>맨몸 · 매트</small></h3>
+      <div class="anim" data-move="birddog" data-label="버드독"></div>
+      <dl class="spec"><div><dt>세트 × 횟수</dt><dd>2 × 좌우 10회</dd></div></dl>
+      <p class="cue">네발 자세에서 반대쪽 팔과 다리를 동시에 뻗고 2초 멈춥니다. 허리가 꺾이지 않게 합니다.</p>
+      <div class="links"><span class="clip" data-yt="0ZlqvrQFM3A" data-label="버드독"><a class="clip-a" href="https://www.youtube.com/shorts/0ZlqvrQFM3A" target="_blank" rel="noopener">쇼츠 보기</a></span></div>
+    </article>
+
+    <article class="ex cardio"><span class="n">8</span>
+      <h3>유산소: 좌식 자전거<small>LEXCO 좌식 자전거</small></h3>
+      <dl class="spec"><div><dt>시간</dt><dd>20분</dd></div><div><dt>강도</dt><dd>대화는 되지만 노래는 못 하는 정도</dd></div></dl>
+      <p class="cue">페달이 가장 멀 때 무릎이 살짝 굽혀지도록 좌석을 맞춥니다. 분당 60~80회전.</p>
+      <div class="links"><a class="more" href="https://www.youtube.com/results?search_query=좌식+자전거+리컴번트+바이크+사용법" target="_blank" rel="noopener">사용법 영상 찾기</a></div>
+    </article>
+  </div>
+</section>
+
+<section id="day2">
+  <div class="day-h"><span class="d">2</span><h2>상체 밀기·당기기</h2></div>
+  <p class="lead">당기는 운동(등)과 미는 운동(가슴·어깨)을 번갈아 합니다. 매번 당기는 운동부터 시작해 어깨를 안정시킨 뒤 미는 운동으로 넘어갑니다.</p>
+  <div class="list">
+
+    <article class="ex"><span class="n">1</span>
+      <h3>랫풀다운<small>랫풀다운 머신</small></h3>
+      <div class="anim" data-move="latpull" data-label="랫풀다운"></div>
+      <dl class="spec"><div><dt>세트 × 횟수</dt><dd>3 × 10~12</dd></div><div><dt>시작 무게</dt><dd>25~35kg</dd></div></dl>
+      <p class="cue">허벅지 패드를 고정하고 어깨너비보다 조금 넓게 잡습니다. 가슴을 편 채 바를 쇄골 쪽으로, 팔꿈치를 옆구리로 끌어내립니다. 목 뒤로 당기지 않습니다.</p>
+      <div class="links"><span class="clip" data-yt="mA-CoqOK7iI" data-label="랫풀다운"><a class="clip-a" href="https://www.youtube.com/shorts/mA-CoqOK7iI" target="_blank" rel="noopener">쇼츠 보기</a></span></div>
+    </article>
+
+    <article class="ex"><span class="n">2</span>
+      <h3>덤벨 벤치프레스<small>덤벨 2개 · 플랫 벤치</small></h3>
+      <div class="anim" data-move="dbbench" data-label="덤벨 벤치프레스"></div>
+      <dl class="spec"><div><dt>세트 × 횟수</dt><dd>3 × 10~12</dd></div><div><dt>시작 무게</dt><dd>한 손 8~10kg</dd></div></dl>
+      <p class="cue">덤벨을 허벅지에 올린 뒤 누우면서 가슴 옆으로 가져옵니다. 팔꿈치는 몸통과 45도, 가슴 옆까지만 내립니다. 끝나면 무릎 쪽으로 내려 일어납니다.</p>
+      <div class="links"><span class="clip" data-yt="4N9OuNOmP1w" data-label="덤벨 벤치프레스"><a class="clip-a" href="https://www.youtube.com/shorts/4N9OuNOmP1w" target="_blank" rel="noopener">쇼츠 보기</a></span></div>
+    </article>
+
+    <article class="ex"><span class="n">3</span>
+      <h3>시티드 로우<small>멀티짐 로우 풀리</small></h3>
+      <div class="anim" data-move="row" data-label="시티드 로우"></div>
+      <dl class="spec"><div><dt>세트 × 횟수</dt><dd>3 × 12</dd></div><div><dt>시작 무게</dt><dd>20~30kg</dd></div></dl>
+      <p class="cue">허리를 세운 채 손잡이를 배꼽 쪽으로 당깁니다. 손잡이가 없으면 3일차의 원암 덤벨 로우로 대체합니다.</p>
+      <div class="links"><span class="clip" data-yt="YeQDG8uUE3M" data-label="시티드 로우"><a class="clip-a" href="https://www.youtube.com/shorts/YeQDG8uUE3M" target="_blank" rel="noopener">쇼츠 보기</a></span></div>
+    </article>
+
+    <article class="ex"><span class="n">4</span>
+      <h3>덤벨 숄더프레스<small>덤벨 2개 · 벤치에 앉아서</small></h3>
+      <div class="anim" data-move="shoulderpress" data-label="덤벨 숄더프레스"></div>
+      <dl class="spec"><div><dt>세트 × 횟수</dt><dd>2 × 10~12</dd></div><div><dt>시작 무게</dt><dd>한 손 5~6kg</dd></div></dl>
+      <p class="cue">허리를 세우고 앉아 덤벨을 귀 옆에서 머리 위로 밉니다. 허리가 뒤로 젖혀지면 무게가 과한 것입니다. 어깨가 아프면 빼고 버터플라이를 1세트 더 합니다.</p>
+      <div class="links"><span class="clip" data-yt="6V_b4ACkD9U" data-label="덤벨 숄더프레스"><a class="clip-a" href="https://www.youtube.com/shorts/6V_b4ACkD9U" target="_blank" rel="noopener">쇼츠 보기</a></span></div>
+    </article>
+
+    <article class="ex"><span class="n">5</span>
+      <h3>버터플라이<small>버터플라이(펙덱) 머신</small></h3>
+      <div class="anim" data-move="pecdeck" data-label="버터플라이"></div>
+      <dl class="spec"><div><dt>세트 × 횟수</dt><dd>2 × 12~15</dd></div><div><dt>시작 무게</dt><dd>15~25kg</dd></div></dl>
+      <p class="cue">손잡이가 가슴 높이에 오게 좌석을 맞춥니다. 팔꿈치를 살짝 굽힌 채 모으고, 어깨가 당길 만큼 과하게 벌리지 않습니다.</p>
+      <div class="links"><span class="clip" data-yt="VcRFJleChiE" data-label="버터플라이"><a class="clip-a" href="https://www.youtube.com/shorts/VcRFJleChiE" target="_blank" rel="noopener">쇼츠 보기</a></span></div>
+    </article>
+
+    <article class="ex"><span class="n">6</span>
+      <h3>인클라인 푸시업<small>맨몸 · 벤치에 손</small></h3>
+      <div class="anim" data-move="pushup" data-label="인클라인 푸시업"></div>
+      <dl class="spec"><div><dt>세트 × 횟수</dt><dd>3 × 8~12</dd></div></dl>
+      <p class="cue">벤치에 손을 짚고 몸을 일직선으로 유지한 채 내려갑니다. 12회가 쉬워지면 바닥 푸시업으로 넘어갑니다.</p>
+      <div class="links"><span class="clip" data-yt="FdnRsD_bSQY" data-label="인클라인 푸시업"><a class="clip-a" href="https://www.youtube.com/shorts/FdnRsD_bSQY" target="_blank" rel="noopener">쇼츠 보기</a></span></div>
+    </article>
+
+    <article class="ex"><span class="n">7</span>
+      <h3>데드버그<small>맨몸 · 매트</small></h3>
+      <div class="anim" data-move="deadbug" data-label="데드버그"></div>
+      <dl class="spec"><div><dt>세트 × 횟수</dt><dd>3 × 좌우 10회</dd></div></dl>
+      <p class="cue">누워서 팔과 무릎을 들고, 반대쪽 팔과 다리를 천천히 뻗습니다. 허리가 바닥에서 뜨지 않게 누르는 것이 핵심입니다.</p>
+      <div class="links"><span class="clip" data-yt="NOw-mTz9wR8" data-label="데드버그"><a class="clip-a" href="https://www.youtube.com/shorts/NOw-mTz9wR8" target="_blank" rel="noopener">쇼츠 보기</a></span></div>
+    </article>
+
+    <article class="ex cardio"><span class="n">8</span>
+      <h3>유산소: 트레드밀 경사 걷기<small>LEXCO 트레드밀</small></h3>
+      <dl class="spec"><div><dt>시간</dt><dd>20분</dd></div><div><dt>설정</dt><dd>5.5~6.0km/h · 경사 3~5%</dd></div></dl>
+      <p class="cue">뛰지 않고 경사를 올려 빠르게 걷습니다. 손잡이에 매달리지 않습니다. 무릎과 발 부담이 달리기보다 적습니다.</p>
+      <div class="links"><a class="more" href="https://www.youtube.com/results?search_query=트레드밀+경사+걷기+방법" target="_blank" rel="noopener">방법 영상 찾기</a></div>
+    </article>
+  </div>
+</section>
+
+<section id="day3">
+  <div class="day-h"><span class="d">3</span><h2>전신 + 유산소 인터벌</h2></div>
+  <p class="lead">주말을 쉬기 전에 전신을 한 번 더 자극합니다. 인터벌은 5주차부터 시작하고, 1~4주차는 같은 자전거로 중강도 20분을 탑니다.</p>
+  <div class="list">
+
+    <article class="ex"><span class="n">1</span>
+      <h3>고블릿 스쿼트<small>덤벨 1개</small></h3>
+      <div class="anim" data-move="goblet" data-label="고블릿 스쿼트"></div>
+      <dl class="spec"><div><dt>세트 × 횟수</dt><dd>3 × 10~12</dd></div><div><dt>시작 무게</dt><dd>8~12kg</dd></div></dl>
+      <p class="cue">1일차와 같은 동작입니다. 덤벨을 가슴에 붙이고, 무릎이 안으로 모이지 않게 합니다.</p>
+      <div class="links"><span class="clip" data-yt="6b3ytExP0xc" data-label="고블릿 스쿼트"><a class="clip-a" href="https://www.youtube.com/shorts/6b3ytExP0xc" target="_blank" rel="noopener">쇼츠 보기</a></span></div>
+    </article>
+
+    <article class="ex"><span class="n">2</span>
+      <h3>랫풀다운 (언더그립)<small>랫풀다운 머신</small></h3>
+      <div class="anim" data-move="latpull" data-label="랫풀다운 (언더그립)"></div>
+      <dl class="spec"><div><dt>세트 × 횟수</dt><dd>3 × 10~12</dd></div><div><dt>시작 무게</dt><dd>25~35kg</dd></div></dl>
+      <p class="cue">손바닥이 얼굴을 향하게 어깨너비로 잡습니다. 2일차와 자극 부위가 조금 달라지고 팔 앞쪽이 더 쓰입니다.</p>
+      <div class="links"><span class="clip" data-yt="csftSW0WANo" data-label="랫풀다운 (언더그립)"><a class="clip-a" href="https://www.youtube.com/shorts/csftSW0WANo" target="_blank" rel="noopener">쇼츠 보기</a></span></div>
+    </article>
+
+    <article class="ex"><span class="n">3</span>
+      <h3>체스트프레스<small>멀티짐</small></h3>
+      <div class="anim" data-move="chestpress" data-label="체스트프레스"></div>
+      <dl class="spec"><div><dt>세트 × 횟수</dt><dd>3 × 10~12</dd></div><div><dt>시작 무게</dt><dd>20~30kg</dd></div></dl>
+      <p class="cue">손잡이가 가슴 중간 높이에 오게 좌석을 맞춥니다. 어깨를 으쓱하지 않고, 팔을 끝까지 잠그지 않습니다.</p>
+      <div class="links"><span class="clip" data-yt="GuF3K9ucHwI" data-label="체스트프레스"><a class="clip-a" href="https://www.youtube.com/shorts/GuF3K9ucHwI" target="_blank" rel="noopener">쇼츠 보기</a></span></div>
+    </article>
+
+    <article class="ex"><span class="n">4</span>
+      <h3>리버스 런지<small>맨몸</small></h3>
+      <div class="anim" data-move="lunge" data-label="리버스 런지"></div>
+      <dl class="spec"><div><dt>세트 × 횟수</dt><dd>2 × 좌우 10회</dd></div></dl>
+      <p class="cue">한 발을 뒤로 크게 빼며 양 무릎을 90도까지 굽힙니다. 앞으로 나가는 런지보다 무릎 부담이 적습니다. 균형이 흔들리면 벤치를 한 손으로 잡습니다.</p>
+      <div class="links"><span class="clip" data-yt="BIP106LCP-w" data-label="리버스 런지"><a class="clip-a" href="https://www.youtube.com/shorts/BIP106LCP-w" target="_blank" rel="noopener">쇼츠 보기</a></span></div>
+    </article>
+
+    <article class="ex"><span class="n">5</span>
+      <h3>원암 덤벨 로우<small>덤벨 1개 · 플랫 벤치</small></h3>
+      <div class="anim" data-move="row1" data-label="원암 덤벨 로우"></div>
+      <dl class="spec"><div><dt>세트 × 횟수</dt><dd>2 × 좌우 10회</dd></div><div><dt>시작 무게</dt><dd>10~12kg</dd></div></dl>
+      <p class="cue">한 손과 같은 쪽 무릎을 벤치에 올리고 등을 평평하게 한 뒤, 덤벨을 골반 쪽으로 당깁니다. 몸통이 돌아가지 않게 합니다.</p>
+      <div class="links"><span class="clip" data-yt="8h5PWkIA1Kw" data-label="원암 덤벨 로우"><a class="clip-a" href="https://www.youtube.com/shorts/8h5PWkIA1Kw" target="_blank" rel="noopener">쇼츠 보기</a></span></div>
+    </article>
+
+    <article class="ex"><span class="n">6</span>
+      <h3>사이드 플랭크<small>맨몸 · 매트</small></h3>
+      <div class="anim" data-move="sideplank" data-label="사이드 플랭크"></div>
+      <dl class="spec"><div><dt>세트 × 시간</dt><dd>2 × 좌우 20~30초</dd></div></dl>
+      <p class="cue">옆으로 누워 팔꿈치로 지지하고 골반을 들어 몸을 일직선으로 만듭니다. 힘들면 무릎을 굽혀 바닥에 댑니다.</p>
+      <div class="links"><span class="clip" data-yt="m9rP8p-sPBU" data-label="사이드 플랭크"><a class="clip-a" href="https://www.youtube.com/shorts/m9rP8p-sPBU" target="_blank" rel="noopener">쇼츠 보기</a></span></div>
+    </article>
+
+    <article class="ex cardio"><span class="n">7</span>
+      <h3>유산소: 자전거 인터벌<small>좌식 또는 입식 자전거 · 5주차부터</small></h3>
+      <dl class="spec"><div><dt>시간</dt><dd>18~20분</dd></div><div><dt>구성</dt><dd>3분 가볍게 → (1분 힘들게 + 2분 편하게) × 5 → 2분 가볍게</dd></div></dl>
+      <p class="cue">힘든 구간은 짧은 문장만 말할 수 있는 정도, 최대의 70~80% 느낌입니다. 전력 질주가 아닙니다. 컨디션이 나쁜 날은 중강도 20분으로 바꿉니다.</p>
+      <div class="links"><a class="more" href="https://www.youtube.com/results?search_query=실내자전거+인터벌+초보" target="_blank" rel="noopener">인터벌 영상 찾기</a></div>
+    </article>
+  </div>
+</section>
+
+<section id="plan">
+  <h2>12주 진행 계획</h2>
+  <p class="lead">첫 4주는 카드의 세트 수보다 한 세트씩 적게, 가볍게 시작합니다. 처음부터 그대로 하면 근육통이 심해 다음 운동을 거르게 됩니다.</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>기간</th><th>근력운동</th><th>유산소</th><th>힘든 정도<br>(10점 만점)</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1~4주</td><td>운동마다 2세트(2세트짜리는 1세트), 가벼운 무게</td><td>중강도 15~20분</td><td class="num">5~6</td></tr>
+        <tr><td class="num">5~8주</td><td>카드의 세트 수 그대로</td><td>중강도 20분, 3일차는 인터벌</td><td class="num">6~7</td></tr>
+        <tr><td class="num">9~12주</td><td>무게 증가. 원하면 바벨 동작 도입</td><td>20~25분, 인터벌 6회 반복</td><td class="num">7~8</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="rules">
+    <li>횟수 범위의 최대치를 모든 세트에서 두 번 연속 채우면 무게를 올립니다. 덤벨은 한 손 1~2kg, 머신은 핀 한 칸.</li>
+    <li>쉬는 날에는 식후 걷기로 주 90분을 더해 유산소 합계 150분을 채웁니다. 이틀 넘게 연속으로 쉬지 않습니다.</li>
+    <li>바벨 벤치프레스와 바벨 스쿼트는 9주차 이후, 안전바를 맞추거나 보조자가 있을 때만 합니다.</li>
+  </ul>
+</section>
+
+<style>
+.foot{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:6px;max-width:65ch}
+</style>
+<footer class="foot">
+  <p>동작 그림은 움직임의 방향을 보여 주는 단순한 그림입니다. 세부 자세는 쇼츠 영상에서 확인하세요. 영상은 제목과 설명을 보고 고른 것입니다.</p>
+  <p>2026년 12월 30일 작성.</p>
+</footer>
+
+</main>
+</div>
+<style>
+h2{font-weight:700;font-size:1.5rem;letter-spacing:-.01em}
+.lead{font-size:.9rem;color:var(--muted)}
+a{color:var(--ink)}
+a:focus-visible,.cell:focus-visible,.anim-btn:focus-visible,.sched-ctl input:focus-visible,.sched-ctl select:focus-visible{outline:3px solid var(--lime-d);outline-offset:2px}
+main{gap:56px}
+.top{width:calc(100% - 32px);max-width:728px;margin:16px auto 0;padding:40px 24px 32px;background:#111;color:#fff;border-radius:5px;gap:14px}
+.top h1{font-weight:800;letter-spacing:-.02em;font-size:clamp(1.7rem,6vw,2.3rem)}
+.top h1 span{color:var(--lime)}
+.top .lead{color:#cfcfcf;font-size:.95rem}
+.facts li{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:5px}
+.cta{align-self:flex-start;margin-top:6px;background:var(--lime);color:#111;font-weight:700;text-decoration:none;border-radius:5px;padding:11px 18px}
+.cta::after,.today-go::after,.vid::after{content:" \203A"}
+.jump{background:#fff;margin-top:8px}
+.jump div{gap:2px;padding:0 8px}
+.jump a{border:0;background:none;border-radius:0;font-weight:700;font-size:.95rem;padding:14px 10px;border-bottom:2px solid transparent}
+.jump a:hover{color:var(--lime-d);border-bottom-color:var(--lime)}
+#schedule{margin-top:28px;background:var(--tint);border-radius:5px;padding:24px 16px}
+.today{border:1px solid var(--line);border-left:5px solid var(--lime);border-radius:5px}
+.today-k{color:var(--lime-d)}
+.today-go,.clip-a{background:#111;color:#fff;border-radius:5px;font-weight:700}
+.bar{background:#e6e6e6}.bar i{background:var(--lime-d)}
+.sched-ctl input,.sched-ctl select{border-radius:5px}
+.phase-h{border-bottom:1px solid #111}
+.cell{border-radius:5px}
+.cell.is-today{border-color:#111;box-shadow:inset 0 0 0 1px #111}
+.cell.is-today .cell-s{color:#111}
+.cell.is-done{background:var(--lime);border-color:var(--lime)}
+.cell.is-done .cell-d,.cell.is-done .cell-s{color:#111}
+.alert{border-radius:5px}
+.tbl,.box{border-radius:5px}
+.box a{font-weight:700}
+.day-h{border-bottom:1px solid #111;align-items:center}
+.day-h .d{background:var(--lime);color:#111;font-weight:800;font-size:1.25rem;line-height:1;border-radius:5px;padding:7px 11px}
+.day-h .d::before{content:"0"}
+.ex{border-radius:5px}
+.ex .n{font-weight:800;font-size:1.1rem;color:var(--lime-d)}
+.ex .n::before{content:"0"}
+.ex.cardio{border-left:5px solid #111}
+.spec div{border:0;background:var(--soft);border-radius:5px}
+.vid{border:1px solid #111;border-radius:5px;font-weight:700}
+.vid:hover{background:#111;color:#fff;border-color:#111}
+.anim{background:var(--soft);border-radius:5px}
+.anim-btn{border-radius:5px}
+.mv-acc{stroke:var(--lime-d)}.mv-accf{fill:var(--lime-d)}.mv-mat{stroke:var(--lime-d)}.mv-hole{fill:var(--soft)}
+.clip-player iframe{border-radius:5px}
+.foot{border-top:1px solid var(--line)}
+@media (max-width:640px){
+  .jump{position:fixed;top:auto;bottom:0;left:0;right:0;margin:0;border-bottom:0;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .jump div{justify-content:space-between;padding:0 4px}
+  .jump a{font-size:.78rem;padding:12px 6px;border-bottom:0;border-top:2px solid transparent}
+  .jump a:hover{border-top-color:var(--lime)}
+  main{padding-bottom:96px}
+  .screen{scroll-padding-top:12px}
+}
+</style>
+<script>
+/* 운동 동작 그림: 관절 각도 두 자세(a, b)를 보간해 SVG로 그립니다. 좌표계 220 x 150, 바닥 y=142. */
+(function (root) {
+  "use strict";
+  var LEN = { T: 40, N: 13, UA: 22, FA: 21, TH: 32, SH: 31, FT: 9 };
+  var GROUND = 142;
+  var RAD = Math.PI / 180;
+
+  function ik(to, b, ft) { return { to: to, b: b, ft: ft === undefined ? 0 : ft }; }
+  var STAND = [105, 140];
+
+  /* 각도는 화면 기준 절대각(0=오른쪽, 90=아래, -90=위). 팔 [위팔, 아래팔, 배율], 다리 [허벅지, 정강이, 발, 배율] 또는 ik(목표점, 굽힘 방향, 발 각도). */
+  var MOVES = {
+    legpress: {
+      st: [["l", 56, 118, 88, 118, 6], ["l", 62, 118, 45, 66, 6], ["l", 64, 118, 64, 142, 4], ["l", 96, 132, 178, 132, 3], ["l", 170, 132, 170, 142, 4]],
+      dyn: [{ k: "plate", at: "aN" }],
+      a: { r: [72, 110], t: -110, aN: [80, 60], lN: [-38, 52, -60] },
+      b: { r: [72, 110], t: -110, aN: [80, 60], lN: [-8, 8, -80] }
+    },
+    goblet: {
+      dyn: [{ k: "dbv", at: "hN" }],
+      a: { r: [105, 77], t: -90, aN: [75, -75], lN: ik(STAND, -1) },
+      b: { r: [84, 108], t: -68, aN: [55, -80], lN: ik(STAND, -1) }
+    },
+    rdl: {
+      dyn: [{ k: "db", at: "hN" }],
+      a: { r: [105, 77], t: -90, aN: [90, 90], lN: ik(STAND, -1) },
+      b: { r: [95, 80], t: -25, aN: [100, 100], lN: ik(STAND, -1) }
+    },
+    legext: {
+      st: [["l", 68, 104, 120, 104, 6], ["l", 74, 104, 66, 54, 6], ["l", 78, 104, 78, 142, 4], ["l", 60, 140, 110, 140, 4]],
+      dyn: [{ k: "pad", at: "aN" }],
+      a: { r: [86, 96], t: -100, aN: [85, 75], lN: [0, 100, 10] },
+      b: { r: [86, 96], t: -100, aN: [85, 75], lN: [0, 12, -78] }
+    },
+    bridge: {
+      st: [["m", 28, 139, 150, 139]],
+      a: { r: [90, 132], t: 180, aN: [0, 0], lN: ik([121, 139], -1) },
+      b: { r: [88, 118], t: 159, aN: [8, 0], lN: ik([121, 139], -1) }
+    },
+    plank: {
+      st: [["m", 35, 141, 185, 141]], dur: 4.5,
+      a: { r: [110.6, 120], t: -10, aN: [90, 0], lN: ik([48.6, 131], 1, 90) },
+      b: { r: [110.6, 121.5], t: -10.8, aN: [90, 0], lN: ik([48.6, 131], 1, 90) }
+    },
+    birddog: {
+      st: [["m", 15, 141, 180, 141]],
+      a: { r: [85, 106], t: -16, aN: [90, 90], aF: [90, 90], lN: [90, 180, 180], lF: [90, 180, 180] },
+      b: { r: [85, 106], t: -16, aN: [-10, -10], aF: [90, 90], lN: [90, 180, 180], lF: [175, 175, 90] }
+    },
+    latpull: {
+      st: [["l", 80, 115, 112, 115, 6], ["l", 96, 115, 96, 142, 4], ["l", 110, 99, 124, 99, 6], ["l", 124, 99, 124, 115, 3], ["l", 156, 8, 156, 142, 5], ["l", 90, 8, 156, 8, 4]],
+      dyn: [{ k: "cable", at: "hN", to: [96, 8] }, { k: "bar", at: "hN" }],
+      a: { r: [95, 109], t: -100, aN: [-78, -82], lN: [0, 90, 0] },
+      b: { r: [95, 109], t: -100, aN: [95, -70], lN: [0, 90, 0] }
+    },
+    dbbench: {
+      st: [["l", 50, 104, 130, 104, 6], ["l", 60, 104, 60, 142, 4], ["l", 120, 104, 120, 142, 4]],
+      dyn: [{ k: "db", at: "hN" }],
+      a: { r: [115, 96], t: 180, aN: [-90, -90], lN: [25, 88, 0] },
+      b: { r: [115, 96], t: 180, aN: [60, -90], lN: [25, 88, 0] }
+    },
+    row: {
+      st: [["l", 62, 127, 100, 127, 6], ["l", 80, 127, 80, 142, 4], ["l", 148, 110, 154, 140, 5], ["l", 184, 60, 184, 142, 5]],
+      dyn: [{ k: "cable", at: "hN", to: [184, 92] }, { k: "bar", at: "hN" }],
+      a: { r: [80, 120], t: -85, aN: [10, 5], lN: [-12, 28, -65] },
+      b: { r: [80, 120], t: -95, aN: [150, 10], lN: [-12, 28, -65] }
+    },
+    shoulderpress: {
+      st: [["l", 78, 116, 120, 116, 6], ["l", 86, 116, 86, 142, 4], ["l", 112, 116, 112, 142, 4]],
+      dyn: [{ k: "db", at: "hN" }],
+      a: { r: [100, 109], t: -90, aN: [45, -95], lN: [0, 90, 0] },
+      b: { r: [100, 109], t: -90, aN: [-88, -90], lN: [0, 90, 0] }
+    },
+    pecdeck: {
+      front: true,
+      st: [["l", 110, 50, 110, 104, 16], ["l", 94, 108, 126, 108, 6], ["l", 110, 108, 110, 142, 4]],
+      dyn: [{ k: "grip", at: "N" }, { k: "grip", at: "F" }],
+      a: { r: [110, 100], t: -90, aN: [0, -90, 1], aF: [180, -90, 1], lN: [60, 90, 0, 0.35], lF: [120, 90, 180, 0.35] },
+      b: { r: [110, 100], t: -90, aN: [0, -90, 0.28], aF: [180, -90, 0.28], lN: [60, 90, 0, 0.35], lF: [120, 90, 180, 0.35] }
+    },
+    pushup: {
+      st: [["l", 140, 108, 192, 108, 6], ["l", 150, 108, 150, 142, 4], ["l", 184, 108, 184, 142, 4]],
+      a: { r: [96.1, 92.6], t: -38.8, aN: ik([150, 103], 1), lN: ik([47, 132], 1, 90) },
+      b: { r: [104.7, 107.3], t: -23.2, aN: ik([150, 103], 1), lN: ik([47, 132], 1, 90) }
+    },
+    deadbug: {
+      st: [["m", 10, 139, 175, 139]],
+      a: { r: [100, 130], t: 180, aN: [-90, -90], aF: [-90, -90], lN: [-90, 0, -90], lF: [-90, 0, -90] },
+      b: { r: [100, 130], t: 180, aN: [-158, -162], aF: [-90, -90], lN: [-90, 0, -90], lF: [-8, -5, -60] }
+    },
+    chestpress: {
+      st: [["l", 70, 114, 104, 114, 6], ["l", 76, 114, 72, 62, 6], ["l", 86, 114, 86, 142, 4], ["l", 156, 14, 156, 142, 5], ["l", 108, 16, 156, 16, 4]],
+      dyn: [{ k: "cable", at: "hN", to: [112, 16], w: 3 }, { k: "bar", at: "hN" }],
+      a: { r: [85, 107], t: -92, aN: [150, -8], lN: [5, 88, 0] },
+      b: { r: [85, 107], t: -92, aN: [15, 5], lN: [5, 88, 0] }
+    },
+    lunge: {
+      a: { r: [105, 77], t: -90, aN: [100, 45], lN: ik([108, 140], -1), lF: ik([103, 140], -1) },
+      b: { r: [78, 108], t: -82, aN: [100, 45], lN: ik([108, 140], -1), lF: ik([44, 133], -1, 75) }
+    },
+    row1: {
+      st: [["l", 35, 113, 135, 113, 6], ["l", 46, 113, 46, 142, 4], ["l", 124, 113, 124, 142, 4]],
+      dyn: [{ k: "db", at: "hN" }],
+      a: { r: [78, 78], t: -8, aN: [90, 90], aF: ik([119, 109], 1), lN: ik([90, 140], -1), lF: [90, 180, 180] },
+      b: { r: [78, 78], t: -8, aN: [195, 85], aF: ik([119, 109], 1), lN: ik([90, 140], -1), lF: [90, 180, 180] }
+    },
+    sideplank: {
+      st: [["m", 30, 141, 185, 141]], dur: 4.5,
+      a: { r: [110, 134], t: -27, aN: [-90, -90], aF: [90, 0], lN: ik([48, 137], 1, 120) },
+      b: { r: [107, 123.3], t: -13.4, aN: [-90, -90], aF: [90, 0], lN: ik([48, 137], 1, 120) }
+    }
+  };
+
+  function norm(p) {
+    return { r: p.r, t: p.t, aN: p.aN, aF: p.aF || p.aN, lN: p.lN, lF: p.lF || p.lN };
+  }
+  function mix(a, b, p) { return a + (b - a) * p; }
+  function mixLimb(a, b, p) {
+    if (Array.isArray(a)) {
+      var out = [];
+      for (var i = 0; i < Math.max(a.length, b.length); i++) {
+        var d = (i === 2 && a.length < 4 && b.length < 4 && out.length === 2 && false) ? 0 : 0;
+        var av = a[i] === undefined ? def(i, a, b) : a[i];
+        var bv = b[i] === undefined ? def(i, a, b) : b[i];
+        out.push(mix(av, bv, p + d));
+      }
+      return out;
+    }
+    return { to: [mix(a.to[0], b.to[0], p), mix(a.to[1], b.to[1], p)], b: a.b, ft: mix(a.ft, b.ft, p) };
+  }
+  function def(i) { return i >= 2 ? undefined : 0; }
+  function lerp(A, B, p) {
+    var a = norm(A), b = norm(B);
+    return {
+      r: [mix(a.r[0], b.r[0], p), mix(a.r[1], b.r[1], p)], t: mix(a.t, b.t, p),
+      aN: mixLimbSafe(a.aN, b.aN, p), aF: mixLimbSafe(a.aF, b.aF, p),
+      lN: mixLimbSafe(a.lN, b.lN, p), lF: mixLimbSafe(a.lF, b.lF, p)
+    };
+  }
+  function mixLimbSafe(a, b, p) {
+    if (Array.isArray(a)) {
+      var n = Math.max(a.length, b.length), out = [];
+      for (var i = 0; i < n; i++) {
+        var av = a[i], bv = b[i];
+        if (av === undefined && bv === undefined) { out.push(undefined); continue; }
+        if (av === undefined) av = bv;
+        if (bv === undefined) bv = av;
+        out.push(mix(av, bv, p));
+      }
+      return out;
+    }
+    return mixLimb(a, b, p);
+  }
+  function pt(o, ang, len) { return [o[0] + Math.cos(ang * RAD) * len, o[1] + Math.sin(ang * RAD) * len]; }
+
+  function chain(o, limb, l1, l2, isLeg) {
+    var j, e, a2;
+    if (Array.isArray(limb)) {
+      var sc = isLeg ? (limb[3] === undefined ? 1 : limb[3]) : (limb[2] === undefined ? 1 : limb[2]);
+      j = pt(o, limb[0], l1 * sc);
+      e = pt(j, limb[1], l2);
+      a2 = limb[1];
+      return { j: j, e: e, a2: a2, ft: isLeg ? (limb[2] === undefined ? 0 : limb[2]) : 0 };
+    }
+    var dx = limb.to[0] - o[0], dy = limb.to[1] - o[1];
+    var d = Math.sqrt(dx * dx + dy * dy);
+    var dc = Math.min(Math.max(d, Math.abs(l1 - l2) + 0.01), l1 + l2 - 0.01);
+    var ux = dx / d, uy = dy / d;
+    var a = (l1 * l1 - l2 * l2 + dc * dc) / (2 * dc);
+    var h = Math.sqrt(Math.max(l1 * l1 - a * a, 0));
+    j = [o[0] + ux * a - uy * h * limb.b, o[1] + uy * a + ux * h * limb.b];
+    e = [o[0] + ux * dc, o[1] + uy * dc];
+    a2 = Math.atan2(e[1] - j[1], e[0] - j[0]) / RAD;
+    return { j: j, e: e, a2: a2, ft: limb.ft };
+  }
+
+  function solve(pose) {
+    var hip = pose.r, sh = pt(hip, pose.t, LEN.T), head = pt(sh, pose.t, LEN.N);
+    var aN = chain(sh, pose.aN, LEN.UA, LEN.FA, false), aF = chain(sh, pose.aF, LEN.UA, LEN.FA, false);
+    var lN = chain(hip, pose.lN, LEN.TH, LEN.SH, true), lF = chain(hip, pose.lF, LEN.TH, LEN.SH, true);
+    return {
+      hip: hip, sh: sh, head: head,
+      eN: aN.j, hN: aN.e, eF: aF.j, hF: aF.e,
+      kN: lN.j, aN: lN.e, tN: pt(lN.e, lN.ft, LEN.FT), sN: lN.a2,
+      kF: lF.j, aF: lF.e, tF: pt(lF.e, lF.ft, LEN.FT), sF: lF.a2
+    };
+  }
+
+  function f(n) { return Math.round(n * 10) / 10; }
+  function line(cls, a, b, w) {
+    return '<line class="' + cls + '" x1="' + f(a[0]) + '" y1="' + f(a[1]) + '" x2="' + f(b[0]) + '" y2="' + f(b[1]) + '"' + (w ? ' stroke-width="' + w + '"' : "") + "/>";
+  }
+  function poly(cls, pts) {
+    return '<polyline class="' + cls + '" points="' + pts.map(function (p) { return f(p[0]) + "," + f(p[1]); }).join(" ") + '"/>';
+  }
+  function circ(cls, c, r) { return '<circle class="' + cls + '" cx="' + f(c[0]) + '" cy="' + f(c[1]) + '" r="' + r + '"/>'; }
+
+  function frame(key, p) {
+    var m = MOVES[key];
+    if (!m) return "";
+    var j = solve(lerp(m.a, m.b, p));
+    var far = m.front ? "mv-near" : "mv-far";
+    var s = line("mv-ground", [4, GROUND], [216, GROUND]);
+    (m.st || []).forEach(function (q) {
+      if (q[0] === "l") s += line("mv-eq", [q[1], q[2]], [q[3], q[4]], q[5]);
+      else if (q[0] === "m") s += line("mv-mat", [q[1], q[2]], [q[3], q[4]]);
+    });
+    (m.dyn || []).forEach(function (d) {
+      if (d.k === "cable") s += line("mv-cable", j[d.at], d.to, d.w || 1.5);
+      if (d.k === "plate") {
+        var a = j.aN;
+        s += line("mv-acc", [a[0] + 6, a[1] - 22], [a[0] + 6, a[1] + 14], 5) + line("mv-cable", [a[0] + 6, a[1] + 14], [a[0] + 22, 132], 3);
+      }
+    });
+    s += poly(far, [j.hip, j.kF, j.aF, j.tF]) + poly(far, [j.sh, j.eF, j.hF]);
+    s += line("mv-torso", j.hip, j.sh) + circ("mv-head", j.head, 7.5);
+    s += poly("mv-near", [j.hip, j.kN, j.aN, j.tN]) + poly("mv-near", [j.sh, j.eN, j.hN]);
+    (m.dyn || []).forEach(function (d) {
+      var h;
+      if (d.k === "db") { h = j[d.at]; s += circ("mv-accf", h, 6.5) + circ("mv-hole", h, 2); }
+      if (d.k === "dbv") { h = j[d.at]; s += line("mv-acc", [h[0], h[1] - 9], [h[0], h[1] + 9], 8); }
+      if (d.k === "bar") { s += circ("mv-accf", j[d.at], 4.5); }
+      if (d.k === "pad") { s += circ("mv-accf", pt(j.aN, j.sN - 90, 7), 5.5); }
+      if (d.k === "grip") {
+        var e = d.at === "N" ? j.eN : j.eF, hh = d.at === "N" ? j.hN : j.hF, dx = d.at === "N" ? 5 : -5;
+        s += line("mv-acc", [e[0] + dx, e[1] - 2], [hh[0] + dx, hh[1] - 3], 5);
+      }
+    });
+    return s;
+  }
+
+  /* 한 주기: a에서 b로, 잠깐 멈춤, b에서 a로 천천히, 잠깐 멈춤 */
+  function phase(u) {
+    function ease(x) { return 0.5 - 0.5 * Math.cos(Math.PI * x); }
+    if (u < 0.36) return ease(u / 0.36);
+    if (u < 0.44) return 1;
+    if (u < 0.92) return 1 - ease((u - 0.44) / 0.48);
+    return 0;
+  }
+
+  function mount(doc, win) {
+    var boxes = [].slice.call(doc.querySelectorAll(".anim[data-move]"));
+    var reduce = win.matchMedia && win.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var items = boxes.map(function (box) {
+      var key = box.getAttribute("data-move");
+      var svg = doc.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 220 150");
+      svg.setAttribute("role", "img");
+      svg.setAttribute("aria-label", (box.getAttribute("data-label") || "운동") + " 동작 그림");
+      var btn = doc.createElement("button");
+      btn.type = "button";
+      btn.className = "anim-btn";
+      box.appendChild(svg);
+      box.appendChild(btn);
+      var it = { key: key, svg: svg, btn: btn, playing: !reduce, visible: false, t0: 0, dur: (MOVES[key] && MOVES[key].dur) || 3.6, last: -1 };
+      function label() { btn.textContent = it.playing ? "멈춤" : "재생"; btn.setAttribute("aria-pressed", it.playing ? "true" : "false"); }
+      btn.addEventListener("click", function () { it.playing = !it.playing; it.t0 = 0; label(); });
+      label();
+      svg.innerHTML = frame(key, reduce ? 0.6 : 0);
+      return it;
+    });
+    if ("IntersectionObserver" in win) {
+      var io = new win.IntersectionObserver(function (es) {
+        es.forEach(function (e) { items.forEach(function (it) { if (it.svg.parentNode === e.target) it.visible = e.isIntersecting; }); });
+      }, { rootMargin: "80px" });
+      boxes.forEach(function (b) { io.observe(b); });
+    } else { items.forEach(function (it) { it.visible = true; }); }
+    var prev = 0;
+    function tick(now) {
+      win.requestAnimationFrame(tick);
+      if (now - prev < 33) return;
+      prev = now;
+      items.forEach(function (it) {
+        if (!it.playing || !it.visible) return;
+        if (!it.t0) it.t0 = now;
+        var u = ((now - it.t0) / 1000 / it.dur) % 1;
+        var p = Math.round(phase(u) * 200) / 200;
+        if (p === it.last) return;
+        it.last = p;
+        it.svg.innerHTML = frame(it.key, p);
+      });
+    }
+    win.requestAnimationFrame(tick);
+  }
+
+  var api = { MOVES: MOVES, frame: frame, mount: mount };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else {
+    root.WorkoutAnim = api;
+    if (root.document.readyState === "loading") root.document.addEventListener("DOMContentLoaded", function () { mount(root.document, root); });
+    else mount(root.document, root);
+  }
+})(typeof window !== "undefined" ? window : this);
+
+</script>
+<script>
+/* 쇼츠 재생: 외부 영상 삽입이 가능한 곳(html에 data-embed가 있을 때)에서는 카드 안에서 바로 재생하고, 아니면 유튜브 링크로 둡니다. */
+(function () {
+  "use strict";
+  if (!document.documentElement.hasAttribute("data-embed")) return;
+  var ID_RE = /^[A-Za-z0-9_-]{11}$/;
+  function setup(box) {
+    var id = box.getAttribute("data-yt");
+    if (!ID_RE.test(id)) return;
+    var name = box.getAttribute("data-label") || "운동";
+    var link = box.querySelector("a");
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "clip-a clip-btn";
+    btn.textContent = "쇼츠 바로 재생";
+    var player = null;
+    btn.addEventListener("click", function () {
+      if (player) { player.remove(); player = null; btn.textContent = "쇼츠 바로 재생"; box.classList.remove("is-open"); return; }
+      player = document.createElement("div");
+      player.className = "clip-player";
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube.com/embed/" + id + "?autoplay=1&playsinline=1&rel=0&loop=1&playlist=" + id;
+      f.title = name + " 쇼츠 영상";
+      f.setAttribute("allow", "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share");
+      f.setAttribute("allowfullscreen", "");
+      f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      player.appendChild(f);
+      box.appendChild(player);
+      box.classList.add("is-open");
+      btn.textContent = "영상 닫기";
+    });
+    box.insertBefore(btn, link);
+    link.textContent = "유튜브에서 열기";
+    link.className = "more";
+  }
+  function start() { [].forEach.call(document.querySelectorAll(".clip[data-yt]"), setup); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+
+</script>
+<script>
+/* 12주 운동 일정표: 시작일과 요일을 고르면 36회 운동 날짜를 만들고, 완료 표시를 저장합니다. */
+(function () {
+  "use strict";
+  var KEY = "workout-schedule-v1";
+  var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+  var WD = ["일", "월", "화", "수", "목", "금", "토"];
+  var PATTERNS = { "135": [1, 3, 5], "246": [2, 4, 6], "350": [3, 5, 0] };
+  var ROUTINES = [
+    { short: "하체", name: "1일차 하체 + 코어", href: "#day1" },
+    { short: "상체", name: "2일차 상체 밀기·당기기", href: "#day2" },
+    { short: "전신", name: "3일차 전신 + 인터벌", href: "#day3" }
+  ];
+  var PHASES = [
+    { from: 1, to: 4, name: "적응기", note: "운동마다 한 세트씩 적게, 가벼운 무게로. 유산소는 중강도 15~20분." },
+    { from: 5, to: 8, name: "증량기", note: "카드의 세트 수 그대로. 3일차 유산소는 인터벌로." },
+    { from: 9, to: 12, name: "강화기", note: "무게를 올립니다. 유산소 20~25분, 인터벌 6회 반복." }
+  ];
+  var state = { start: "2027-01-04", pattern: "135" };
+  var done = {};
+  var DB = null, chains = {};
+  var $ = function (id) { return document.getElementById(id); };
+
+  function loadLocal() {
+    try {
+      var o = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (!o) return;
+      if (o.state && DATE_RE.test(o.state.start) && PATTERNS[o.state.pattern]) state = { start: o.state.start, pattern: o.state.pattern };
+      if (o.done) Object.keys(o.done).forEach(function (d) { if (DATE_RE.test(d)) done[d] = true; });
+    } catch (e) { /* 저장소를 못 쓰는 환경에서는 화면에만 유지 */ }
+  }
+  function saveLocal() {
+    try { localStorage.setItem(KEY, JSON.stringify({ state: state, done: done })); } catch (e) { /* 무시 */ }
+  }
+  function parse(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2], 12); }
+  function fmt(d) {
+    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  }
+  function label(s) { var d = parse(s); return (d.getMonth() + 1) + "/" + d.getDate() + " (" + WD[d.getDay()] + ")"; }
+  function sessions() {
+    var days = PATTERNS[state.pattern], d = parse(state.start), out = [];
+    for (var guard = 0; out.length < 36 && guard < 400; guard++) {
+      if (days.indexOf(d.getDay()) >= 0) out.push({ date: fmt(d), i: out.length, week: Math.floor(out.length / 3) + 1, r: out.length % 3 });
+      d.setDate(d.getDate() + 1);
+    }
+    return out;
+  }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+  function phaseOf(week) { for (var i = 0; i < PHASES.length; i++) if (week <= PHASES[i].to) return PHASES[i]; return PHASES[2]; }
+
+  function renderToday(list, today) {
+    var box = $("today-card");
+    box.textContent = "";
+    var cur = null, next = null, i;
+    for (i = 0; i < list.length; i++) {
+      if (list[i].date === today) cur = list[i];
+      if (!next && list[i].date > today) next = list[i];
+    }
+    var doneCount = list.filter(function (s) { return done[s.date]; }).length;
+    if (cur) {
+      var ph = phaseOf(cur.week);
+      box.appendChild(el("p", "today-k", "오늘 · " + label(today) + " · " + cur.week + "주차 " + ph.name));
+      box.appendChild(el("h3", "", done[today] ? ROUTINES[cur.r].name + " 완료" : "오늘은 " + ROUTINES[cur.r].name));
+      box.appendChild(el("p", "", ph.note));
+      var a = el("a", "today-go", "오늘 운동 보기");
+      a.href = ROUTINES[cur.r].href;
+      box.appendChild(a);
+    } else if (next) {
+      var gap = Math.round((parse(next.date) - parse(today)) / 864e5);
+      box.appendChild(el("p", "today-k", "오늘 · " + label(today)));
+      box.appendChild(el("h3", "", today < list[0].date ? "시작까지 " + gap + "일 남았습니다" : "오늘은 쉬는 날"));
+      box.appendChild(el("p", "", "식후 걷기 30분으로 유산소를 채우세요. 다음 운동은 " + label(next.date) + " " + ROUTINES[next.r].name + "입니다."));
+    } else {
+      box.appendChild(el("p", "today-k", "오늘 · " + label(today)));
+      box.appendChild(el("h3", "", "12주 일정이 끝났습니다"));
+      box.appendChild(el("p", "", "36회 중 " + doneCount + "회를 완료했습니다. 시작일을 새로 정하면 다음 12주를 이어갈 수 있습니다."));
+    }
+  }
+
+  function render() {
+    var list = sessions(), today = fmt(new Date());
+    renderToday(list, today);
+    var doneCount = list.filter(function (s) { return done[s.date]; }).length;
+    $("sched-count").textContent = "36회 중 " + doneCount + "회 완료";
+    $("sched-bar").style.width = Math.round(doneCount / 36 * 100) + "%";
+    var grid = $("sched-grid");
+    grid.textContent = "";
+    PHASES.forEach(function (ph) {
+      var block = el("div", "phase");
+      var head = el("div", "phase-h");
+      head.appendChild(el("b", "", ph.from + "~" + ph.to + "주 " + ph.name));
+      head.appendChild(el("span", "", ph.note));
+      block.appendChild(head);
+      for (var w = ph.from; w <= ph.to; w++) {
+        var row = el("div", "week");
+        row.appendChild(el("span", "week-n", w + "주"));
+        list.filter(function (s) { return s.week === w; }).forEach(function (s) {
+          var b = el("button", "cell" + (done[s.date] ? " is-done" : "") + (s.date === today ? " is-today" : "") + (!done[s.date] && s.date < today ? " is-missed" : ""));
+          b.type = "button";
+          b.id = "cell-" + s.date;
+          b.setAttribute("aria-pressed", done[s.date] ? "true" : "false");
+          b.appendChild(el("span", "cell-d", label(s.date)));
+          b.appendChild(el("span", "cell-r", ROUTINES[s.r].short));
+          b.appendChild(el("span", "cell-s", done[s.date] ? "완료" : (s.date < today ? "미완료" : (s.date === today ? "오늘" : "예정"))));
+          b.addEventListener("click", function () { toggle(s.date); });
+          row.appendChild(b);
+        });
+        block.appendChild(row);
+      }
+      grid.appendChild(block);
+    });
+    $("start-date").value = state.start;
+    $("day-pattern").value = state.pattern;
+  }
+
+  function setSync(kind) {
+    var t = {
+      ok: "완료 기록이 계정에 저장되어 휴대폰과 컴퓨터에서 같이 보입니다.",
+      local: "완료 기록은 이 브라우저에만 저장됩니다.",
+      slow: "저장소에 아직 연결되지 않았습니다. 보이는 기록이 최신이 아닐 수 있습니다.",
+      error: "방금 변경을 저장하지 못했습니다. 잠시 뒤 다시 눌러 주세요."
+    };
+    $("sched-sync").textContent = t[kind] || "";
+  }
+
+  function toggle(date) {
+    var on = !done[date];
+    if (on) done[date] = true; else delete done[date];
+    saveLocal();
+    render();
+    var again = $("cell-" + date);
+    if (again) again.focus();
+    if (!DB) return;
+    chains[date] = (chains[date] || Promise.resolve()).then(function () {
+      var ref = DB.doc("done/" + date);
+      return on ? ref.set({ d: date }) : ref["delete"]();
+    }).then(function () { setSync("ok"); }, function () { setSync("error"); });
+  }
+
+  function saveSettings() {
+    saveLocal();
+    render();
+    if (!DB) return;
+    chains.settings = (chains.settings || Promise.resolve()).then(function () {
+      return DB.doc("plan/settings").set({ start: state.start, pattern: state.pattern });
+    }).then(function () { setSync("ok"); }, function () { setSync("error"); });
+  }
+
+  function connect() {
+    if (!window.claude || typeof window.claude.use !== "function") { setSync("local"); return; }
+    window.claude.use("db").then(function (db) {
+      if (!db) { setSync("local"); return; }
+      DB = db;
+      var timer = setTimeout(function () { setSync("slow"); }, 10000);
+      function fail() { clearTimeout(timer); DB = null; setSync("local"); }
+      db.doc("plan/settings").onSnapshot(function (s) {
+        if (s.exists) {
+          var d = s.data() || {};
+          if (typeof d.start === "string" && DATE_RE.test(d.start) && PATTERNS[d.pattern] && (d.start !== state.start || d.pattern !== state.pattern)) {
+            state = { start: d.start, pattern: d.pattern };
+            saveLocal();
+            render();
+          }
+        }
+        if (!s.metadata.fromCache) { clearTimeout(timer); setSync("ok"); }
+      }, fail);
+      db.collection("done").onSnapshot(function (q) {
+        if (q.metadata.fromCache && q.empty) return;
+        var nd = {};
+        q.docs.forEach(function (s) {
+          var d = s.data();
+          if (d && typeof d.d === "string" && DATE_RE.test(d.d)) nd[d.d] = true;
+        });
+        done = nd;
+        saveLocal();
+        render();
+      }, fail);
+    }, function () { setSync("local"); });
+  }
+
+  function start() {
+    loadLocal();
+    render();
+    $("start-date").addEventListener("change", function (e) {
+      if (!DATE_RE.test(e.target.value)) return;
+      state.start = e.target.value;
+      saveSettings();
+    });
+    $("day-pattern").addEventListener("change", function (e) {
+      if (!PATTERNS[e.target.value]) return;
+      state.pattern = e.target.value;
+      saveSettings();
+    });
+    setSync("local");
+    connect();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+
+</script>
+</body>
+</html>
