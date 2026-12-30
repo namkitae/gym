@@ -1240,17 +1240,25 @@ main{gap:56px}
   function fit(){root.style.setProperty('--bh',bar.hidden?'0px':bar.offsetHeight+'px')}
   function show(){if(standalone()||dismissed())return;bar.hidden=false;fit()}
   function hide(remember){bar.hidden=true;fit();if(remember){try{localStorage.setItem(KEY,Date.now())}catch(e){}}}
-  var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();evt=e;show()});
+  var ua=navigator.userAgent,ios=(/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))&&!/CriOS|FxiOS|KAKAOTALK|NAVER|Instagram|FBAN|FBAV/i.test(ua);
+  var timer=0;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();evt=e;go.hidden=false;show()});
   window.addEventListener('appinstalled',function(){hide(true)});
   window.addEventListener('resize',fit);
   go.addEventListener('click',function(){
-    if(evt){evt.prompt();evt.userChoice.then(function(r){evt=null;if(r&&r.outcome==='accepted')hide(true)});return}
-    hint.textContent=ios?'Safari 아래의 공유 버튼을 누른 뒤 "홈 화면에 추가"를 선택하세요.':'브라우저 메뉴(⋮)에서 "홈 화면에 추가" 또는 "앱 설치"를 선택하세요.';
+    if(evt){
+      var e=evt;evt=null;
+      hide(false);
+      e.prompt();
+      if(e.userChoice)e.userChoice.then(function(r){if(r&&r.outcome==='accepted'){try{localStorage.setItem(KEY,Date.now())}catch(x){}}});
+      return;
+    }
+    hint.textContent='Safari 아래의 공유 버튼을 누른 뒤 "홈 화면에 추가"를 선택하세요.';
     go.hidden=true;fit();
+    clearTimeout(timer);timer=setTimeout(function(){hide(true)},12000);
   });
-  x.addEventListener('click',function(){hide(true)});
-  show();
+  x.addEventListener('click',function(){clearTimeout(timer);hide(true)});
+  if(ios)show();
   if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(function(){})}
 })();
 </script>
