@@ -74,11 +74,11 @@ main>section:first-of-type{margin-top:24px}
 </style>
 <header class="top">
   <h1>주 3회 운동 루틴 <span>영상 가이드</span></h1>
-  <p class="lead">하루 걸러 세 번, 근력운동을 먼저 하고 유산소로 마무리합니다. 오늘 할 운동은 맨 아래 일정에서 확인하고, 운동마다 붙은 동작 그림과 쇼츠 영상으로 자세를 먼저 익히세요.</p>
+  <p class="lead">하루 걸러 세 번, 근력운동을 먼저 하고 유산소로 마무리합니다. 오늘 할 운동은 바로 아래 "오늘의 운동"에서 순서대로 따라 하고, 운동마다 붙은 동작 그림과 쇼츠 영상으로 자세를 먼저 익히세요.</p>
   <ul class="facts">
     <li>월·수·금 예시</li><li class="num">회당 60~70분</li><li class="num">12주 단계별 진행</li>
   </ul>
-  <a class="cta" href="#schedule">오늘 운동 보기</a>
+  <a class="cta" href="#today">오늘 운동 보기</a>
 </header>
 
 <style>
@@ -89,11 +89,45 @@ main>section:first-of-type{margin-top:24px}
 </style>
 <nav class="jump" aria-label="페이지 안 이동">
   <div>
-    <a href="#warmup">준비</a><a href="#day1">하체</a><a href="#day2">상체</a><a href="#day3">전신</a><a href="#plan">계획</a><a href="#safety">안전</a><a href="#schedule">일정</a>
+    <a href="#today">오늘</a><a href="#warmup">준비</a><a href="#day1">하체</a><a href="#day2">상체</a><a href="#day3">전신</a><a href="#plan">계획</a><a href="#safety">안전</a><a href="#schedule">일정</a>
   </div>
 </nav>
 
 <main>
+
+<style>
+.guide{display:flex;flex-direction:column;gap:12px}
+.g-head{background:#111;color:#fff;border-radius:5px;padding:18px 16px;display:flex;flex-direction:column;gap:6px}
+.g-head .k{font-size:.85rem;font-weight:700;color:var(--lime)}
+.g-head h3{font-size:1.45rem;line-height:1.25}
+.g-head p{color:#d0d0d0;font-size:.95rem}
+.g-chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:4px 0 0;padding:0}
+.g-chips li{border:1px solid #444;border-radius:999px;padding:3px 10px;font-size:.82rem;font-weight:600}
+.g-sub{font-weight:700;font-size:1.05rem;margin-top:6px}
+.g-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.g-step{border:1px solid var(--line);border-radius:5px;background:var(--surface)}
+.g-step label{display:flex;gap:12px;align-items:flex-start;padding:14px;cursor:pointer}
+.g-step input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:#111}
+.g-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.g-no{font-size:.78rem;font-weight:700;color:var(--lime-d)}
+.g-name{font-weight:700;font-size:1.08rem}
+.g-name small{font-weight:500;color:var(--muted);font-size:.85rem;margin-left:6px}
+.g-dose{font-weight:700;font-size:1.02rem;font-variant-numeric:tabular-nums}
+.g-meta{font-size:.9rem;color:var(--muted)}
+.g-cue{font-size:.92rem}
+.g-step ol{margin:2px 0 0;padding-left:1.2em;font-size:.92rem;display:flex;flex-direction:column;gap:2px}
+.g-link{display:block;border-top:1px solid var(--line);padding:10px 14px 10px 50px;font-weight:700;font-size:.9rem;color:var(--ink)}
+.g-step.on{background:var(--soft)}
+.g-step.on .g-name{text-decoration:line-through;color:var(--muted)}
+.g-done{align-self:flex-start;border:0;border-radius:5px;background:#111;color:#fff;font:inherit;font-weight:700;padding:12px 18px;cursor:pointer}
+.g-done.is{background:var(--surface);color:var(--ink);border:1px solid #111}
+.g-prev summary{cursor:pointer;font-weight:700;padding:10px 0}
+.g-prog{font-size:.9rem;font-weight:600;color:var(--muted)}
+</style>
+<section id="today">
+  <h2>오늘의 운동</h2>
+  <div class="guide" id="today-guide"></div>
+</section>
 
 <style>
 .steps{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px;max-width:65ch}
@@ -949,9 +983,133 @@ main{gap:56px}
     }
   }
 
+  var STEP_KEY = "workout-steps-v1";
+  function loadSteps(date) {
+    try { var o = JSON.parse(localStorage.getItem(STEP_KEY) || "{}"); return o.date === date && o.on ? o.on : {}; } catch (e) { return {}; }
+  }
+  function saveSteps(date, on) { try { localStorage.setItem(STEP_KEY, JSON.stringify({ date: date, on: on })); } catch (e) {} }
+  function exercises(r) {
+    var sec = document.querySelector(ROUTINES[r].href);
+    return [].map.call(sec.querySelectorAll("article.ex"), function (a, i) {
+      if (!a.id) a.id = "ex-" + (r + 1) + "-" + (i + 1);
+      var h = a.querySelector("h3"), sm = h.querySelector("small"), cue = a.querySelector(".cue"), specs = {};
+      [].forEach.call(a.querySelectorAll(".spec div"), function (d) { specs[d.querySelector("dt").textContent] = d.querySelector("dd").textContent; });
+      var name = h.firstChild.textContent.trim();
+      return { id: a.id, name: name, gear: sm ? sm.textContent : "", specs: specs, cue: cue ? cue.textContent : "", cardio: /^유산소/.test(name) };
+    });
+  }
+  function dose(v, week) {
+    var m = /^(\d+)\s*×\s*(.+)$/.exec(v);
+    if (!m) return v;
+    var n = +m[1], unit = m[2];
+    if (week <= 4) n = Math.max(1, n - 1);
+    if (/\d$/.test(unit)) unit += "회";
+    return n + "세트 × " + unit;
+  }
+  function cardioDose(r, week, ex) {
+    if (week <= 4) return r === 2 ? "중강도로 20분 (인터벌은 5주차부터)" : "중강도로 15~20분";
+    if (week <= 8) return r === 2 ? "인터벌 18~20분: " + (ex.specs["구성"] || "") : "중강도로 20분";
+    return r === 2 ? "인터벌 21~23분: 3분 가볍게 → (1분 힘들게 + 2분 편하게) × 6 → 2분 가볍게" : "20~25분";
+  }
+  function step(no, title, small, lines, link, key, on, date, sub) {
+    var li = el("li", "g-step" + (on[key] ? " on" : ""));
+    var lab = document.createElement("label");
+    var cb = document.createElement("input");
+    cb.type = "checkbox"; cb.checked = !!on[key];
+    cb.addEventListener("change", function () {
+      if (cb.checked) on[key] = true; else delete on[key];
+      li.className = "g-step" + (cb.checked ? " on" : "");
+      saveSteps(date, on);
+      if (sub) sub();
+    });
+    var body = el("div", "g-body");
+    body.appendChild(el("span", "g-no", no));
+    var nm = el("span", "g-name", title);
+    if (small) nm.appendChild(el("small", "", small));
+    body.appendChild(nm);
+    lines.forEach(function (l) {
+      if (!l) return;
+      if (l.list) { var ol = document.createElement("ol"); l.list.forEach(function (t) { ol.appendChild(el("li", "", t)); }); body.appendChild(ol); }
+      else body.appendChild(el("span", l.c, l.t));
+    });
+    lab.appendChild(cb); lab.appendChild(body); li.appendChild(lab);
+    if (link) { var a = el("a", "g-link", "동작 그림·쇼츠 보기 ›"); a.href = "#" + link; li.appendChild(a); }
+    return li;
+  }
+  function guideList(s, date, live) {
+    var ph = phaseOf(s.week), exs = exercises(s.r), on = live ? loadSteps(date) : {}, ul = el("ul", "g-list"), total = exs.length + 2, prog = el("p", "g-prog", "");
+    function count() { if (live) prog.textContent = "진행: " + Object.keys(on).length + " / " + total + " 단계 완료 (칸을 누르면 체크됩니다)"; }
+    var warm = [].map.call(document.querySelectorAll("#warmup .box:first-child ol li"), function (li) { return li.textContent; });
+    ul.appendChild(step("시작", "준비운동 8분", "", [{ list: warm }], "", "w", on, date, count));
+    var n = 0;
+    exs.forEach(function (ex) {
+      n++;
+      var lines;
+      if (ex.cardio) {
+        var extra = ex.specs["강도"] || ex.specs["설정"] || "";
+        lines = [{ c: "g-dose", t: cardioDose(s.r, s.week, ex) }, extra ? { c: "g-meta", t: (ex.specs["강도"] ? "강도: " : "설정: ") + extra } : null, { c: "g-cue", t: ex.cue }];
+      } else {
+        var v = ex.specs["세트 × 횟수"] || ex.specs["세트 × 시간"] || "", w = ex.specs["시작 무게"];
+        lines = [{ c: "g-dose", t: dose(v, s.week) },
+          { c: "g-meta", t: (w ? "무게 " + w + (s.week >= 9 ? " (지난번보다 한 단계 올려 보기)" : s.week <= 4 ? " (가볍게 시작)" : "") + " · " : "") + "세트 사이 휴식 60~90초" },
+          { c: "g-cue", t: ex.cue }];
+      }
+      ul.appendChild(step(n + " / " + exs.length, ex.name.replace(/^유산소:\s*/, "유산소 · "), ex.gear, lines, ex.id, "e" + n, on, date, count));
+    });
+    ul.appendChild(step("마무리", "정리운동 5분", "", [{ c: "g-cue", t: "천천히 걷기 2분, 오늘 쓴 부위 스트레칭 3분. 물을 마시고 끝냅니다." }], "", "c", on, date, count));
+    count();
+    var frag = document.createDocumentFragment();
+    if (live) frag.appendChild(prog);
+    frag.appendChild(ul);
+    return { node: frag, ph: ph, n: exs.length };
+  }
+  function head(k, title, text, chips) {
+    var h = el("div", "g-head");
+    h.appendChild(el("span", "k", k));
+    h.appendChild(el("h3", "", title));
+    if (text) h.appendChild(el("p", "", text));
+    if (chips) { var ul = el("ul", "g-chips"); chips.forEach(function (c) { ul.appendChild(el("li", "", c)); }); h.appendChild(ul); }
+    return h;
+  }
+  function renderGuide(list, today) {
+    var box = $("today-guide");
+    if (!box) return;
+    box.textContent = "";
+    var cur = null, next = null, i;
+    for (i = 0; i < list.length; i++) {
+      if (list[i].date === today) cur = list[i];
+      if (!next && list[i].date > today) next = list[i];
+    }
+    if (cur) {
+      var g = guideList(cur, today, true);
+      box.appendChild(head("오늘 · " + label(today) + " · " + cur.week + "주차 " + g.ph.name + " · " + (cur.i + 1) + "/36회차",
+        ROUTINES[cur.r].name + (done[today] ? " (완료)" : ""), g.ph.note,
+        ["운동 " + g.n + "가지", cur.week <= 4 ? "약 50~60분" : "약 60~70분", "위에서부터 순서대로"]));
+      box.appendChild(g.node);
+      var b = el("button", "g-done" + (done[today] ? " is" : ""), done[today] ? "완료 표시 취소" : "오늘 운동 완료로 표시");
+      b.type = "button";
+      b.addEventListener("click", function () { toggle(today); });
+      box.appendChild(b);
+    } else if (next) {
+      var gap = Math.round((parse(next.date) - parse(today)) / 864e5), before = today < list[0].date;
+      box.appendChild(head("오늘 · " + label(today), before ? "시작까지 " + gap + "일 남았습니다" : "오늘은 쉬는 날",
+        (before ? "첫 운동은 " : "식후 걷기 30분으로 유산소를 채우세요. 다음 운동은 ") + label(next.date) + " " + ROUTINES[next.r].name + "입니다.",
+        [gap === 1 ? "내일 운동" : gap + "일 뒤 운동", next.week + "주차 " + phaseOf(next.week).name]));
+      var d = el("details", "g-prev"), g2 = guideList(next, next.date, false);
+      d.open = true;
+      d.appendChild(el("summary", "", label(next.date) + "에 할 운동 미리 보기"));
+      d.appendChild(g2.node);
+      [].forEach.call(d.querySelectorAll("input"), function (c) { c.disabled = true; });
+      box.appendChild(d);
+    } else {
+      box.appendChild(head("오늘 · " + label(today), "12주 일정이 끝났습니다", "맨 아래 운동 일정에서 시작일을 새로 정하면 다음 12주를 이어갈 수 있습니다."));
+    }
+  }
+
   function render() {
     var list = sessions(), today = fmt(new Date());
     renderToday(list, today);
+    renderGuide(list, today);
     var doneCount = list.filter(function (s) { return done[s.date]; }).length;
     $("sched-count").textContent = "36회 중 " + doneCount + "회 완료";
     $("sched-bar").style.width = Math.round(doneCount / 36 * 100) + "%";
