@@ -14,6 +14,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="운동 루틴">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* 설계: 흰 바탕에 검정 글자와 라임 강조. 어두운 머리 패널, 얇은 테두리 카드, 검정 사각 버튼, 휴대폰에서는 아래 고정 메뉴. 밝은 화면 하나로만 구성. */
@@ -36,6 +43,25 @@ section{display:flex;flex-direction:column;gap:14px}
 </style>
 </head>
 <body>
+<style>
+.screen{top:var(--bh,0px)}
+main>section:first-of-type{margin-top:24px}
+.install{position:fixed;top:0;left:0;right:0;z-index:20;background:#111;color:#fff;display:flex;align-items:center;gap:10px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top));font-size:.9rem;line-height:1.35}
+.install[hidden]{display:none}
+.install img{width:36px;height:36px;border-radius:8px;flex:none}
+.install .msg{flex:1;min-width:0}
+.install .msg b{display:block;font-weight:700}
+.install .msg span{color:#bdbdbd;font-size:.8rem}
+.install .go{flex:none;border:0;border-radius:5px;background:#c5d62a;color:#111;font:inherit;font-weight:700;padding:9px 14px;cursor:pointer}
+.install .x{flex:none;border:0;background:none;color:#bdbdbd;font-size:1.4rem;line-height:1;padding:6px 8px;cursor:pointer}
+.install .go:focus-visible,.install .x:focus-visible{outline:2px solid #fff;outline-offset:2px}
+</style>
+<div class="install" id="install" role="region" aria-label="앱 설치 안내" hidden>
+  <img src="icon-192.png" alt="">
+  <div class="msg"><b>홈 화면에 앱으로 설치할까요?</b><span id="install-hint">바로가기 아이콘으로 한 번에 열 수 있어요.</span></div>
+  <button class="go" id="install-go" type="button">설치</button>
+  <button class="x" id="install-x" type="button" aria-label="설치 안내 닫기">×</button>
+</div>
 <div class="screen" id="screen">
 
 <style>
@@ -47,7 +73,7 @@ section{display:flex;flex-direction:column;gap:14px}
 </style>
 <header class="top">
   <h1>주 3회 운동 루틴 <span>영상 가이드</span></h1>
-  <p class="lead">하루 걸러 세 번, 근력운동을 먼저 하고 유산소로 마무리합니다. 오늘 할 운동은 아래 일정에서 확인하고, 운동마다 붙은 동작 그림과 쇼츠 영상으로 자세를 먼저 익히세요.</p>
+  <p class="lead">하루 걸러 세 번, 근력운동을 먼저 하고 유산소로 마무리합니다. 오늘 할 운동은 맨 아래 일정에서 확인하고, 운동마다 붙은 동작 그림과 쇼츠 영상으로 자세를 먼저 익히세요.</p>
   <ul class="facts">
     <li>월·수·금 예시</li><li class="num">회당 60~70분</li><li class="num">12주 단계별 진행</li>
   </ul>
@@ -62,76 +88,11 @@ section{display:flex;flex-direction:column;gap:14px}
 </style>
 <nav class="jump" aria-label="페이지 안 이동">
   <div>
-    <a href="#schedule">일정</a><a href="#safety">안전</a><a href="#warmup">준비</a><a href="#day1">하체</a><a href="#day2">상체</a><a href="#day3">전신</a><a href="#plan">계획</a>
+    <a href="#warmup">준비</a><a href="#day1">하체</a><a href="#day2">상체</a><a href="#day3">전신</a><a href="#plan">계획</a><a href="#safety">안전</a><a href="#schedule">일정</a>
   </div>
 </nav>
 
 <main>
-
-<style>
-#schedule{margin-top:28px}
-.today{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px;min-height:96px}
-.today h3{font-size:1.3rem}
-.today-k{font-size:.85rem;font-weight:600;color:var(--muted)}
-.today-go{align-self:flex-start;margin-top:4px;text-decoration:none;background:var(--accent);color:var(--accent-ink);font-weight:600;border-radius:8px;padding:8px 14px}
-.sched-ctl{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 20px}
-.sched-ctl label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:600;color:var(--muted)}
-.sched-ctl input,.sched-ctl select{font:inherit;font-size:1rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
-.sched-ctl input:focus-visible,.sched-ctl select:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
-.prog{flex:1 1 180px;display:flex;flex-direction:column;gap:6px;font-size:.9rem;font-weight:600;font-variant-numeric:tabular-nums}
-.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--ok);border-radius:99px}
-.sched-note{font-size:.85rem;color:var(--muted)}
-#sched-grid{display:flex;flex-direction:column;gap:20px}
-.phase{display:flex;flex-direction:column;gap:8px}
-.phase-h{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:4px}
-.phase-h span{font-size:.85rem;color:var(--muted)}
-.week{display:grid;grid-template-columns:3.2ch repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
-.week-n{align-self:center;font-size:.85rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
-.cell{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-width:0}
-.cell:hover{border-color:var(--ink)}
-.cell:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
-.cell-d{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.cell-r{font-weight:600}
-.cell-s{font-size:.75rem;color:var(--muted)}
-.cell.is-today{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.cell.is-today .cell-s{color:var(--accent);font-weight:600}
-.cell.is-missed .cell-s{color:var(--warn)}
-.cell.is-done{background:var(--ok-bg);border-color:var(--ok)}
-.cell.is-done .cell-s{color:var(--ok);font-weight:600}
-</style>
-<section id="schedule">
-  <h2>운동 일정</h2>
-  <div class="today" id="today-card"></div>
-  <div class="sched-ctl">
-    <label for="start-date">시작일<input type="date" id="start-date" value="2027-01-04"></label>
-    <label for="day-pattern">운동 요일<select id="day-pattern"><option value="135">월·수·금</option><option value="246">화·목·토</option><option value="350">수·금·일</option></select></label>
-    <div class="prog"><span id="sched-count">36회 중 0회 완료</span><div class="bar"><i id="sched-bar"></i></div></div>
-  </div>
-  <p class="sched-note">12주 동안 주 3회, 모두 36회입니다. 운동을 마친 날짜 칸을 누르면 완료로 표시됩니다. <span id="sched-sync"></span></p>
-  <div id="sched-grid"></div>
-</section>
-
-<style>
-.alert{background:var(--warn-bg);color:var(--ink);border-left:5px solid var(--warn);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
-.alert b{color:var(--warn)}
-.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
-table{border-collapse:collapse;width:100%;font-size:.95rem}
-th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-tr:last-child td{border-bottom:0}
-th{font-size:.8rem;color:var(--muted);font-weight:600;white-space:nowrap}
-.rules{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px;max-width:65ch}
-</style>
-<section id="safety">
-  <h2>안전 수칙</h2>
-  <ul class="rules">
-    <li>숨을 참지 않습니다. 힘줄 때 내쉬고, 내릴 때 들이마십니다.</li>
-    <li>관절이 찌르듯 아프면 그 동작은 중단합니다. 근육이 뻐근한 느낌은 정상입니다.</li>
-    <li>가슴 통증이나 압박감, 평소와 다른 숨참, 어지러움이 오면 즉시 멈춥니다. 쉬어도 가라앉지 않으면 119에 연락합니다.</li>
-    <li>운동 전후와 중간에 물을 충분히 마십니다.</li>
-    <li>지병이 있거나 약을 복용 중이면 시작 전에 주치의와 상의합니다.</li>
-  </ul>
-</section>
 
 <style>
 .steps{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px;max-width:65ch}
@@ -434,6 +395,71 @@ th{font-size:.8rem;color:var(--muted);font-weight:600;white-space:nowrap}
     <li>쉬는 날에는 식후 걷기로 주 90분을 더해 유산소 합계 150분을 채웁니다. 이틀 넘게 연속으로 쉬지 않습니다.</li>
     <li>바벨 벤치프레스와 바벨 스쿼트는 9주차 이후, 안전바를 맞추거나 보조자가 있을 때만 합니다.</li>
   </ul>
+</section>
+
+<style>
+.alert{background:var(--warn-bg);color:var(--ink);border-left:5px solid var(--warn);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.alert b{color:var(--warn)}
+.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:.8rem;color:var(--muted);font-weight:600;white-space:nowrap}
+.rules{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px;max-width:65ch}
+</style>
+<section id="safety">
+  <h2>안전 수칙</h2>
+  <ul class="rules">
+    <li>숨을 참지 않습니다. 힘줄 때 내쉬고, 내릴 때 들이마십니다.</li>
+    <li>관절이 찌르듯 아프면 그 동작은 중단합니다. 근육이 뻐근한 느낌은 정상입니다.</li>
+    <li>가슴 통증이나 압박감, 평소와 다른 숨참, 어지러움이 오면 즉시 멈춥니다. 쉬어도 가라앉지 않으면 119에 연락합니다.</li>
+    <li>운동 전후와 중간에 물을 충분히 마십니다.</li>
+    <li>지병이 있거나 약을 복용 중이면 시작 전에 주치의와 상의합니다.</li>
+  </ul>
+</section>
+
+<style>
+#schedule{margin-top:28px}
+.today{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px;min-height:96px}
+.today h3{font-size:1.3rem}
+.today-k{font-size:.85rem;font-weight:600;color:var(--muted)}
+.today-go{align-self:flex-start;margin-top:4px;text-decoration:none;background:var(--accent);color:var(--accent-ink);font-weight:600;border-radius:8px;padding:8px 14px}
+.sched-ctl{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 20px}
+.sched-ctl label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:600;color:var(--muted)}
+.sched-ctl input,.sched-ctl select{font:inherit;font-size:1rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+.sched-ctl input:focus-visible,.sched-ctl select:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.prog{flex:1 1 180px;display:flex;flex-direction:column;gap:6px;font-size:.9rem;font-weight:600;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);border-radius:99px}
+.sched-note{font-size:.85rem;color:var(--muted)}
+#sched-grid{display:flex;flex-direction:column;gap:20px}
+.phase{display:flex;flex-direction:column;gap:8px}
+.phase-h{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:4px}
+.phase-h span{font-size:.85rem;color:var(--muted)}
+.week{display:grid;grid-template-columns:3.2ch repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+.week-n{align-self:center;font-size:.85rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.cell{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-width:0}
+.cell:hover{border-color:var(--ink)}
+.cell:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.cell-d{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.cell-r{font-weight:600}
+.cell-s{font-size:.75rem;color:var(--muted)}
+.cell.is-today{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.cell.is-today .cell-s{color:var(--accent);font-weight:600}
+.cell.is-missed .cell-s{color:var(--warn)}
+.cell.is-done{background:var(--ok-bg);border-color:var(--ok)}
+.cell.is-done .cell-s{color:var(--ok);font-weight:600}
+</style>
+<section id="schedule">
+  <h2>운동 일정</h2>
+  <div class="today" id="today-card"></div>
+  <div class="sched-ctl">
+    <label for="start-date">시작일<input type="date" id="start-date" value="2027-01-04"></label>
+    <label for="day-pattern">운동 요일<select id="day-pattern"><option value="135">월·수·금</option><option value="246">화·목·토</option><option value="350">수·금·일</option></select></label>
+    <div class="prog"><span id="sched-count">36회 중 0회 완료</span><div class="bar"><i id="sched-bar"></i></div></div>
+  </div>
+  <p class="sched-note">12주 동안 주 3회, 모두 36회입니다. 운동을 마친 날짜 칸을 누르면 완료로 표시됩니다. <span id="sched-sync"></span></p>
+  <div id="sched-grid"></div>
 </section>
 
 <style>
@@ -1042,6 +1068,29 @@ main{gap:56px}
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
 
+</script>
+<script>
+(function(){
+  var bar=document.getElementById('install'),go=document.getElementById('install-go'),x=document.getElementById('install-x'),hint=document.getElementById('install-hint'),root=document.documentElement,evt=null;
+  var KEY='gym-install-dismissed';
+  function standalone(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
+  function dismissed(){try{var t=+localStorage.getItem(KEY);return t&&Date.now()-t<7*864e5}catch(e){return false}}
+  function fit(){root.style.setProperty('--bh',bar.hidden?'0px':bar.offsetHeight+'px')}
+  function show(){if(standalone()||dismissed())return;bar.hidden=false;fit()}
+  function hide(remember){bar.hidden=true;fit();if(remember){try{localStorage.setItem(KEY,Date.now())}catch(e){}}}
+  var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();evt=e;show()});
+  window.addEventListener('appinstalled',function(){hide(true)});
+  window.addEventListener('resize',fit);
+  go.addEventListener('click',function(){
+    if(evt){evt.prompt();evt.userChoice.then(function(r){evt=null;if(r&&r.outcome==='accepted')hide(true)});return}
+    hint.textContent=ios?'Safari 아래의 공유 버튼을 누른 뒤 "홈 화면에 추가"를 선택하세요.':'브라우저 메뉴(⋮)에서 "홈 화면에 추가" 또는 "앱 설치"를 선택하세요.';
+    go.hidden=true;fit();
+  });
+  x.addEventListener('click',function(){hide(true)});
+  show();
+  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(function(){})}
+})();
 </script>
 </body>
 </html>
