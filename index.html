@@ -505,6 +505,8 @@ th{font-size:.8rem;color:var(--muted);font-weight:600;white-space:nowrap}
 </style>
 <footer class="foot">
   <p>동작 그림은 움직임의 방향을 보여 주는 단순한 그림입니다. 세부 자세는 쇼츠 영상에서 확인하세요. 영상은 제목과 설명을 보고 고른 것입니다.</p>
+  <p><button type="button" id="install-later" style="border:1px solid #111;background:#fff;color:#111;border-radius:5px;font:inherit;font-weight:700;padding:8px 14px;cursor:pointer">앱으로 설치하기</button></p>
+  <p id="install-help" hidden>설치 창이 뜨지 않으면 직접 설치할 수 있습니다. PC Chrome·Edge: 주소창 오른쪽 끝의 설치 아이콘을 누르거나, 메뉴(⋮) → "전송, 저장, 공유" → "페이지를 앱으로 설치". 갤럭시 Chrome·삼성 인터넷: 메뉴 → "홈 화면에 추가". 아이폰 Safari: 공유 버튼 → "홈 화면에 추가". 카카오톡 안에서 열었다면 먼저 Chrome이나 Safari로 열어 주세요.</p>
   <p><strong>만든 사람 남기태</strong> · 2026년 12월 30일 작성.</p>
 </footer>
 
@@ -1242,12 +1244,13 @@ main{gap:56px}
   function hide(remember){bar.hidden=true;fit();if(remember){try{localStorage.setItem(KEY,Date.now())}catch(e){}}}
   var ua=navigator.userAgent,ios=(/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))&&!/CriOS|FxiOS|KAKAOTALK|NAVER|Instagram|FBAN|FBAV/i.test(ua);
   var timer=0;
-  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();evt=e;go.hidden=false;show()});
+  var pressed=false;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();evt=e;if(!pressed){go.hidden=false;show()}});
   window.addEventListener('appinstalled',function(){hide(true)});
   window.addEventListener('resize',fit);
   go.addEventListener('click',function(){
     if(evt){
-      var e=evt;evt=null;
+      var e=evt;evt=null;pressed=true;
       hide(false);
       e.prompt();
       if(e.userChoice)e.userChoice.then(function(r){if(r&&r.outcome==='accepted'){try{localStorage.setItem(KEY,Date.now())}catch(x){}}});
@@ -1257,7 +1260,15 @@ main{gap:56px}
     go.hidden=true;fit();
     clearTimeout(timer);timer=setTimeout(function(){hide(true)},12000);
   });
-  x.addEventListener('click',function(){clearTimeout(timer);hide(true)});
+  x.addEventListener('click',function(){clearTimeout(timer);pressed=true;hide(true)});
+  var later=document.getElementById('install-later'),help=document.getElementById('install-help');
+  if(later){
+    if(standalone())later.parentNode.hidden=true;
+    later.addEventListener('click',function(){
+      if(evt){var e=evt;evt=null;pressed=true;hide(false);e.prompt();return}
+      help.hidden=false;
+    });
+  }
   if(ios)show();
   if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(function(){})}
 })();
